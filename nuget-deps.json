@@ -1,0 +1,132 @@
+[
+  {
+    "pname": "Chessie",
+    "version": "0.6.0",
+    "hash": "sha256-c+tGLv6rxAgEIfPu1ejWlwy0hr5pzy63fhzTV7n15+M="
+  },
+  {
+    "pname": "FSharp.Core",
+    "version": "4.0.1.7-alpha",
+    "hash": "sha256-N915LNc/b5aeXZKFAG9wES1XutM8xvIMV0Z96FwAKms="
+  },
+  {
+    "pname": "FSharp.Core",
+    "version": "9.0.101",
+    "hash": "sha256-bR4PHanvKrzD43qFQxmOmmhhpz+ZmKZMPlgGnlRNcp4="
+  },
+  {
+    "pname": "LightInject",
+    "version": "7.1.0",
+    "hash": "sha256-QGsOawOsthT5r+/5X8nmsWoZ9YbTujoLRJCv+z+Xb34="
+  },
+  {
+    "pname": "Microsoft.Build.Tasks.Git",
+    "version": "1.1.1",
+    "hash": "sha256-PHxHmsCty8Si5dCUQSizeHkJrHa9+j2nRsg6Sz+5Za0="
+  },
+  {
+    "pname": "Microsoft.NETCore.Platforms",
+    "version": "1.0.1",
+    "hash": "sha256-mZotlGZqtrqDSoBrZhsxFe6fuOv5/BIo0w2Z2x0zVAU="
+  },
+  {
+    "pname": "Microsoft.SourceLink.Common",
+    "version": "1.1.1",
+    "hash": "sha256-b4FaNFneDVDbvJVX1iNyhhLTrnxUfnmyypeJr47GbXY="
+  },
+  {
+    "pname": "Microsoft.SourceLink.GitHub",
+    "version": "1.1.1",
+    "hash": "sha256-3hc9ym5ReONp00ruCKio/Ka1gYXo/jDlUHtfK1wZPiU="
+  },
+  {
+    "pname": "Mono.Cecil",
+    "version": "0.11.3",
+    "hash": "sha256-QxJcRt3eYy7R0mc25F/hM5n4qVqBAlZChsEKn+Y9nXU="
+  },
+  {
+    "pname": "NETStandard.Library",
+    "version": "1.6.0",
+    "hash": "sha256-ExWI1EKDCRishcfAeHVS/RoJphqSqohmJIC/wz3ZtVo="
+  },
+  {
+    "pname": "Newtonsoft.Json",
+    "version": "13.0.4",
+    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
+  },
+  {
+    "pname": "NLog",
+    "version": "6.2.0",
+    "hash": "sha256-0xxH2xUXDGaWfeH+Dk1VeZfj65NSKtxTzw8Xau4NeUU="
+  },
+  {
+    "pname": "NuGet.Common",
+    "version": "5.11.7",
+    "hash": "sha256-FmjGiQoSStf+UbJ0Ms8GY1Oe4Vm0kSQVoIEEyDWaY8k="
+  },
+  {
+    "pname": "NuGet.Configuration",
+    "version": "5.11.7",
+    "hash": "sha256-HEhA0M1RgT8UbjKCGdtvt36vuyc1BqzIiH97pwAyTgc="
+  },
+  {
+    "pname": "NuGet.Frameworks",
+    "version": "5.11.7",
+    "hash": "sha256-mhYmnvwSzWWZZrDihNOH6j355uEpB8iXmfP4ZYQFK2I="
+  },
+  {
+    "pname": "NuGet.Packaging",
+    "version": "5.11.7",
+    "hash": "sha256-LediBstaWhA3ay/FniqLMtzTxaBYh8wgajH4Ij52WVQ="
+  },
+  {
+    "pname": "NuGet.Versioning",
+    "version": "5.11.7",
+    "hash": "sha256-WVIcrohIJkn0DHU/YlGxKTFFSjV5PPZrdPNmYxqNNd0="
+  },
+  {
+    "pname": "NWN.Core",
+    "version": "8193.37.6",
+    "hash": "sha256-2slwwkhbw5nQDnt3N5lqnEnq3LOWptAJswHA3xrZgDg="
+  },
+  {
+    "pname": "NWN.Native",
+    "version": "8193.37.8",
+    "hash": "sha256-t72sFYLj95M0GVfRJ3my9gPfxIaEIGZ7r1SuAoUHNLM="
+  },
+  {
+    "pname": "NWNX.NET",
+    "version": "1.0.3",
+    "hash": "sha256-7PIBwIZaMq3lV3g90BeFGmCarP+C6McW/odPD30J/9g="
+  },
+  {
+    "pname": "Paket.Core",
+    "version": "10.3.1",
+    "hash": "sha256-LpHAOKKvS63Z2yH8jVQmwxqTIvRMDrUfp826N6i3+VM="
+  },
+  {
+    "pname": "System.Net.Http.WinHttpHandler",
+    "version": "5.0.0",
+    "hash": "sha256-zRBiA/UM45UcBY6OLOa1Qaa0UXwqu3eTv4IqAQcjZe0="
+  },
+  {
+    "pname": "System.Reflection.MetadataLoadContext",
+    "version": "10.0.15",
+    "hash": "sha256-sn5kHc+ZngAE01CXxckz/J4VDC0tXtyueN1uRBJ8nA4="
+  },
+  {
+    "pname": "System.Security.Cryptography.Pkcs",
+    "version": "5.0.0",
+    "hash": "sha256-kq/tvYQSa24mKSvikFK2fKUAnexSL4PO4LkPppqtYkE="
+  },
+  {
+    "pname": "System.Security.Cryptography.ProtectedData",
+    "version": "4.4.0",
+    "hash": "sha256-Ri53QmFX8I8UH0x4PikQ1ZA07ZSnBUXStd5rBfGWFOE="
+  },
+  {
+    "pname": "System.Security.Cryptography.ProtectedData",
+    "version": "5.0.0",
+    "hash": "sha256-K3TEOJ93azzLMiitzYdhJHrBfRvqoUa5bl44VSTLAUs="
+  }
+]
