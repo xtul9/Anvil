@@ -161,6 +161,9 @@
           if [ -n "''${NWN_NWSYNCURL:-}" ]; then args+=("-nwsyncurl" "$NWN_NWSYNCURL"); fi
           if [ -n "''${NWN_NWSYNCHASH:-}" ]; then args+=("-nwsynchash" "$NWN_NWSYNCHASH"); fi
           if [ -n "''${NWN_MODULEHASH:-}" ]; then args+=("-modulehash" "$NWN_MODULEHASH"); fi
+          if [ "''${NWN_INTERACTIVE:-$([ -t 0 ] && echo y || echo n)}" = "y" ]; then
+            args+=("-interactive")
+          fi
 
           cd "${nwserver}/data/bin/linux-amd64"
           export LD_PRELOAD="${nwnx}/nwnx/NWNX_Core.so''${LD_PRELOAD:+:$LD_PRELOAD}"
@@ -169,7 +172,6 @@
             -userdirectory "$HOMEPATH" \
             ''${NWN_EXTRA_ARGS:-} \
             -port "''${NWN_PORT:-5121}" \
-            -interactive \
             -servername "''${NWN_SERVERNAME:-Anvil Nix Server}" \
             -publicserver "''${NWN_PUBLICSERVER:-0}" \
             -maxclients "''${NWN_MAXCLIENTS:-96}" \
