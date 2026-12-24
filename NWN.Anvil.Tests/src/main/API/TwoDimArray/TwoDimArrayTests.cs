@@ -23,7 +23,7 @@ namespace Anvil.Tests.API
                                      LABEL    TESTSTR      TESTINT          TESTFLOAT
                                  0   Test0    "Test 0"   0                0.0f
                                  1   Test1    "Test 1"   0x1              1.0f
-                                 2   Test2    "Test 2"   0x00000002       2.0f
+                                 2   Test2    "Test 2"   0x00000002       2.5f
                                  """;
 
       string resourceName = "testtemp.2da";
@@ -44,7 +44,10 @@ namespace Anvil.Tests.API
       Assert.That(array.GetInt(2, "TESTINT"), Is.EqualTo(0x00000002));
       Assert.That(array.GetFloat(0, "TESTFLOAT"), Is.EqualTo(0f));
       Assert.That(array.GetFloat(1, "TESTFLOAT"), Is.EqualTo(1f));
-      Assert.That(array.GetFloat(2, "TESTFLOAT"), Is.EqualTo(2f));
+      Assert.That(array.GetFloat(2, "TESTFLOAT"), Is.EqualTo(2.5f));
+
+      Assert.That(array.GetColumnIndex("TestFloat"), Is.EqualTo(3));
+      Assert.That(array.GetColumnIndex("missing"), Is.EqualTo(-1));
     }
 
     [Test(Description = "An invalid 2da ResRef throws an exception.")]

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -14,6 +15,7 @@ namespace Anvil.API
   public class TwoDimArray
   {
     private readonly string?[,] arrayData;
+    private readonly Dictionary<string, int> columnIndexes = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets the number of columns in this 2da.
@@ -47,6 +49,10 @@ namespace Anvil.API
       {
         string columnName = columnArray.GetItem(i).ToString()!;
         Columns[i] = columnName;
+        if (columnName != null)
+        {
+          columnIndexes.TryAdd(columnName, i);
+        }
       }
 
       arrayData = new string[RowCount, ColumnCount];
@@ -90,7 +96,7 @@ namespace Anvil.API
     /// <returns>The zero-based index of the column if found, otherwise -1.</returns>
     public int GetColumnIndex(string columnName)
     {
-      return Array.FindIndex(Columns, column => columnName.Equals(column, StringComparison.OrdinalIgnoreCase));
+      return columnIndexes.GetValueOrDefault(columnName, -1);
     }
 
     /// <summary>
@@ -160,7 +166,7 @@ namespace Anvil.API
         }
         else if (data.EndsWith("f", StringComparison.OrdinalIgnoreCase))
         {
-          data = data[..1];
+          data = data[..^1];
         }
       }
 
