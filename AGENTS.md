@@ -14,7 +14,7 @@ This fork carries Shadows Over Westgate's Anvil changes: .NET 10, plugin hot rel
 ## A change, start to finish
 
 1. **Branch** from the latest `v*-sow.*` tag. Read it with `git fetch --tags origin && git tag -l 'v*-sow.*' --sort=-v:refname | head -1`, then run `git switch -c <name> <tag>`. Done when `git merge-base --is-ancestor <tag> HEAD` succeeds.
-2. **Build** with `dotnet build --configuration Release`. Done when it reports `0 Error(s)`. If it fails, fix the change and build again. Don't open the pull request on a red build.
+2. **Build** with `DOTNET_gcServer=0 dotnet build --configuration Release --disable-build-servers -p:UseSharedCompilation=false -m:1`. Done when it reports `0 Error(s)`. The flags disable persistent `VBCSCompiler` / MSBuild build servers and Server GC so parallel builds on the same machine do not contend on RAM. If it fails, fix the change and build again. Don't open the pull request on a red build.
 3. **Open the pull request**: `gh pr create --repo xtul9/Anvil --base net10-hot-reload --head <name> --title "<what it changes>" --body-file <file>`. Always pass `--base`. Done when `gh pr view <n> --repo xtul9/Anvil --json changedFiles -q .changedFiles` matches the file count of `git diff --stat <tag>...HEAD`. On a mismatch, close it and open it again with the right base.
 4. **Write the body** with these three sections, in plain prose:
    - `## What this fixes` (or `## What this adds`): the problem in the player's or plugin author's terms, and its root cause.
