@@ -27,7 +27,7 @@ This fork carries Shadows Over Westgate's Anvil changes: .NET 10, plugin hot rel
 
 ## Releases
 
-The owner tags a merge on `net10-hot-reload` with the next `v<anvil version>-sow.<n>`. The tag runs `.github/workflows/sow-release.yml`, which refuses a tag that is not on `net10-hot-reload`. It then builds both packages, pushes them to the SoW feed and publishes the image. An agent pushes no tags. Done when the run is green and the image tag lists in the registry.
+The owner tags a merge on `net10-hot-reload` with the next `v<anvil version>-sow.<n>`. The tag runs `.github/workflows/sow-release.yml`, which refuses a tag that is not on `net10-hot-reload`. It then builds both packages, pushes them to the SoW feed and publishes the image. An agent pushes no tags. The Nix build takes its version from `flake.nix`, so set `version` there to the new number in a pull request before the tag. Done when the run is green and the image tag lists in the registry.
 
 ## Tests
 
