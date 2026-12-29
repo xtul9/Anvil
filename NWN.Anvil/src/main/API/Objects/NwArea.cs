@@ -5,7 +5,6 @@ using Anvil.Native;
 using Anvil.Services;
 using NWN.Core;
 using NWN.Native.API;
-using NWNX.NET.Native;
 
 namespace Anvil.API
 {
@@ -753,48 +752,48 @@ namespace Anvil.API
       return NativeUtils.SerializeGff("ARE", "V3.2", (resGff, resStruct) =>
       {
         // Important Stuff
-        resGff.WriteFieldCExoLocString(resStruct, areaName.ToExoLocString(), "Name".GetNullTerminatedString());
-        resGff.WriteFieldCExoString(resStruct, new CExoString(Tag), "Tag".GetNullTerminatedString());
-        resGff.WriteFieldCExoString(resStruct, new CExoString(ResRef), "ResRef".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Size.X, "Width".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Size.Y, "Height".GetNullTerminatedString());
-        resGff.WriteFieldCResRef(resStruct, Area.m_refTileSet, "Tileset".GetNullTerminatedString());
+        resGff.WriteFieldCExoLocString(resStruct, areaName.ToExoLocString(), NativeText.Literal("Name"u8));
+        resGff.WriteFieldCExoString(resStruct, Tag.ToExoString(), NativeText.Literal("Tag"u8));
+        resGff.WriteFieldCExoString(resStruct, ResRef.ToExoString(), NativeText.Literal("ResRef"u8));
+        resGff.WriteFieldINT(resStruct, Size.X, NativeText.Literal("Width"u8));
+        resGff.WriteFieldINT(resStruct, Size.Y, NativeText.Literal("Height"u8));
+        resGff.WriteFieldCResRef(resStruct, Area.m_refTileSet, NativeText.Literal("Tileset"u8));
 
         // Less Important Stuff
-        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfLightning, "ChanceLightning".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfRain, "ChanceRain".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfSnow, "ChanceSnow".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bUseDayNightCycle, "DayNightCycle".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nFlags, "Flags".GetNullTerminatedString());
-        resGff.WriteFieldFLOAT(resStruct, Area.m_fFogClipDistance, "FogClipDist".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bIsNight, "IsNight".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nLightingScheme, "LightingScheme".GetNullTerminatedString());
-        resGff.WriteFieldWORD(resStruct, Area.m_nLoadScreenID, "LoadScreenID".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Area.m_nAreaListenModifier, "ModListenCheck".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Area.m_nAreaSpotModifier, "ModSpotCheck".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonAmbientColor, "MoonAmbientColor".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonDiffuseColor, "MoonDiffuseColor".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nMoonFogAmount, "MoonFogAmount".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonFogColor, "MoonFogColor".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bMoonShadows, "MoonShadows".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bNoRestingAllowed, "NoRest".GetNullTerminatedString());
-        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[0]), "OnHeartbeat".GetNullTerminatedString());
-        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[1]), "OnUserDefined".GetNullTerminatedString());
-        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[2]), "OnEnter".GetNullTerminatedString());
-        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[3]), "OnExit".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nPVPSetting, "PlayerVsPlayer".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nShadowOpacity, "ShadowOpacity".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nSkyBox, "SkyBox".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nSunAmbientColor, "SunAmbientColor".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nSunDiffuseColor, "SunDiffuseColor".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, Area.m_nSunFogAmount, "SunFogAmount".GetNullTerminatedString());
-        resGff.WriteFieldDWORD(resStruct, Area.m_nSunFogColor, "SunFogColor".GetNullTerminatedString());
-        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bSunShadows, "SunShadows".GetNullTerminatedString());
-        resGff.WriteFieldINT(resStruct, Area.m_nWindAmount, "WindPower".GetNullTerminatedString());
+        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfLightning, NativeText.Literal("ChanceLightning"u8));
+        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfRain, NativeText.Literal("ChanceRain"u8));
+        resGff.WriteFieldINT(resStruct, Area.m_nChanceOfSnow, NativeText.Literal("ChanceSnow"u8));
+        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bUseDayNightCycle, NativeText.Literal("DayNightCycle"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nFlags, NativeText.Literal("Flags"u8));
+        resGff.WriteFieldFLOAT(resStruct, Area.m_fFogClipDistance, NativeText.Literal("FogClipDist"u8));
+        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bIsNight, NativeText.Literal("IsNight"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nLightingScheme, NativeText.Literal("LightingScheme"u8));
+        resGff.WriteFieldWORD(resStruct, Area.m_nLoadScreenID, NativeText.Literal("LoadScreenID"u8));
+        resGff.WriteFieldINT(resStruct, Area.m_nAreaListenModifier, NativeText.Literal("ModListenCheck"u8));
+        resGff.WriteFieldINT(resStruct, Area.m_nAreaSpotModifier, NativeText.Literal("ModSpotCheck"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonAmbientColor, NativeText.Literal("MoonAmbientColor"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonDiffuseColor, NativeText.Literal("MoonDiffuseColor"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nMoonFogAmount, NativeText.Literal("MoonFogAmount"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nMoonFogColor, NativeText.Literal("MoonFogColor"u8));
+        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bMoonShadows, NativeText.Literal("MoonShadows"u8));
+        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bNoRestingAllowed, NativeText.Literal("NoRest"u8));
+        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[0]), NativeText.Literal("OnHeartbeat"u8));
+        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[1]), NativeText.Literal("OnUserDefined"u8));
+        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[2]), NativeText.Literal("OnEnter"u8));
+        resGff.WriteFieldCResRef(resStruct, new CResRef(Area.m_sScripts[3]), NativeText.Literal("OnExit"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nPVPSetting, NativeText.Literal("PlayerVsPlayer"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nShadowOpacity, NativeText.Literal("ShadowOpacity"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nSkyBox, NativeText.Literal("SkyBox"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nSunAmbientColor, NativeText.Literal("SunAmbientColor"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nSunDiffuseColor, NativeText.Literal("SunDiffuseColor"u8));
+        resGff.WriteFieldBYTE(resStruct, Area.m_nSunFogAmount, NativeText.Literal("SunFogAmount"u8));
+        resGff.WriteFieldDWORD(resStruct, Area.m_nSunFogColor, NativeText.Literal("SunFogColor"u8));
+        resGff.WriteFieldBYTE(resStruct, (byte)Area.m_bSunShadows, NativeText.Literal("SunShadows"u8));
+        resGff.WriteFieldINT(resStruct, Area.m_nWindAmount, NativeText.Literal("WindPower"u8));
 
         // Tile Stuff
         using CResList resList = new CResList();
-        resGff.AddList(resList, resStruct, "Tile_List".GetNullTerminatedString());
+        resGff.AddList(resList, resStruct, NativeText.Literal("Tile_List"u8));
         int tileCount = Area.m_nWidth * Area.m_nHeight;
         CNWSTileArray tiles = CNWSTileArray.FromPointer(Area.m_pTile);
 
@@ -802,19 +801,19 @@ namespace Anvil.API
         {
           CNWTile tile = tiles[i];
           resGff.AddListElement(resStruct, resList, 1);
-          resGff.WriteFieldINT(resStruct, tile.m_nID, "Tile_ID".GetNullTerminatedString());
-          resGff.WriteFieldINT(resStruct, tile.m_nOrientation, "Tile_Orientation".GetNullTerminatedString());
-          resGff.WriteFieldINT(resStruct, tile.m_nHeight, "Tile_Height".GetNullTerminatedString());
+          resGff.WriteFieldINT(resStruct, tile.m_nID, NativeText.Literal("Tile_ID"u8));
+          resGff.WriteFieldINT(resStruct, tile.m_nOrientation, NativeText.Literal("Tile_Orientation"u8));
+          resGff.WriteFieldINT(resStruct, tile.m_nHeight, NativeText.Literal("Tile_Height"u8));
 
-          resGff.WriteFieldBYTE(resStruct, tile.m_nMainLight1Color == byte.MaxValue ? byte.MinValue : tile.m_nMainLight1Color, "Tile_MainLight1".GetNullTerminatedString());
-          resGff.WriteFieldBYTE(resStruct, tile.m_nMainLight2Color == byte.MaxValue ? byte.MinValue : tile.m_nMainLight2Color, "Tile_MainLight2".GetNullTerminatedString());
+          resGff.WriteFieldBYTE(resStruct, tile.m_nMainLight1Color == byte.MaxValue ? byte.MinValue : tile.m_nMainLight1Color, NativeText.Literal("Tile_MainLight1"u8));
+          resGff.WriteFieldBYTE(resStruct, tile.m_nMainLight2Color == byte.MaxValue ? byte.MinValue : tile.m_nMainLight2Color, NativeText.Literal("Tile_MainLight2"u8));
 
-          resGff.WriteFieldBYTE(resStruct, tile.m_nSourceLight1Color == byte.MaxValue ? byte.MinValue : tile.m_nSourceLight1Color, "Tile_SrcLight1".GetNullTerminatedString());
-          resGff.WriteFieldBYTE(resStruct, tile.m_nSourceLight2Color == byte.MaxValue ? byte.MinValue : tile.m_nSourceLight2Color, "Tile_SrcLight2".GetNullTerminatedString());
+          resGff.WriteFieldBYTE(resStruct, tile.m_nSourceLight1Color == byte.MaxValue ? byte.MinValue : tile.m_nSourceLight1Color, NativeText.Literal("Tile_SrcLight1"u8));
+          resGff.WriteFieldBYTE(resStruct, tile.m_nSourceLight2Color == byte.MaxValue ? byte.MinValue : tile.m_nSourceLight2Color, NativeText.Literal("Tile_SrcLight2"u8));
 
-          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop1, "Tile_AnimLoop1".GetNullTerminatedString());
-          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop2, "Tile_AnimLoop2".GetNullTerminatedString());
-          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop3, "Tile_AnimLoop3".GetNullTerminatedString());
+          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop1, NativeText.Literal("Tile_AnimLoop1"u8));
+          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop2, NativeText.Literal("Tile_AnimLoop2"u8));
+          resGff.WriteFieldBYTE(resStruct, tile.m_nAnimLoop3, NativeText.Literal("Tile_AnimLoop3"u8));
         }
 
         return true;

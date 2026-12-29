@@ -28,7 +28,7 @@ namespace Anvil.API
     public string ModuleName
     {
       get => serverInfo.m_sModuleName.ToString()!;
-      set => serverInfo.m_sModuleName = new CExoString(value);
+      set => serverInfo.m_sModuleName = value.ToExoString();
     }
 
     public PersistentWorldOptions PersistentWorldOptions { get; }
@@ -41,7 +41,7 @@ namespace Anvil.API
     public string ServerName
     {
       get => netLayer.GetSessionName().ToString()!;
-      set => netLayer.SetSessionName(new CExoString(value));
+      set => netLayer.SetSessionName(value.ToExoString());
     }
   }
 }

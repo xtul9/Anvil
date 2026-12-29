@@ -54,7 +54,7 @@ namespace Anvil.API
     public string? DialogResRef
     {
       get => Placeable.GetDialogResref().ToString();
-      set => Placeable.m_cDialog = new CResRef(value);
+      set => Placeable.m_cDialog = value.ToResRef();
     }
 
     /// <summary>

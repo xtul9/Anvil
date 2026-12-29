@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Anvil.API;
+using Anvil.Native;
 using NLog;
 using NWN.Core;
 using NWN.Native.API;
@@ -101,14 +102,17 @@ namespace Anvil.Services
     /// <returns>A <see cref="GffResource"/> representation of the specified resource if it exists, otherwise null.</returns>
     public GffResource? GetGenericFile(string name, ResRefType type)
     {
-      CResRef resRef = new CResRef(name);
+      CResRef resRef = name.ToResRef();
       if (!ResMan.Exists(resRef, (ushort)type).ToBool())
       {
         return null;
       }
 
-      CResGFF gff = new CResGFF((ushort)type, $"{type.ToString()} ".GetNullTerminatedString(), resRef);
-      return new GffResource(name, gff);
+      fixed (byte* fileType = NativeText.Encode($"{type} "))
+      {
+        CResGFF gff = new CResGFF((ushort)type, fileType, resRef);
+        return new GffResource(name, gff);
+      }
     }
 
     /// <summary>
@@ -169,7 +173,7 @@ namespace Anvil.Services
     /// <returns>true if the supplied resource exists and is of the specified type, otherwise false.</returns>
     public bool IsValidResource(string name, ResRefType type = ResRefType.UTC)
     {
-      return ResMan.Exists(new CResRef(name), (ushort)type, null).ToBool();
+      return ResMan.Exists(name.ToResRef(), (ushort)type, null).ToBool();
     }
 
     /// <summary>
@@ -226,7 +230,7 @@ namespace Anvil.Services
     private bool TryGetNativeResource(string name, ResRefType type, [NotNullWhen(true)] out CRes? res)
     {
       res = default;
-      CResRef resRef = new CResRef(name);
+      CResRef resRef = name.ToResRef();
       if (!ResMan.Exists(resRef, (ushort)type).ToBool())
       {
         return false;

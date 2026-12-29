@@ -73,7 +73,7 @@ namespace Anvil.API
     public string DMPassword
     {
       get => netLayer.GetGameMasterPassword().ToString()!;
-      set => netLayer.SetGameMasterPassword(new CExoString(value));
+      set => netLayer.SetGameMasterPassword(value.ToExoString());
     }
 
     /// <summary>
@@ -96,7 +96,7 @@ namespace Anvil.API
     public string PlayerPassword
     {
       get => netLayer.GetPlayerPassword().ToString()!;
-      set => netLayer.SetPlayerPassword(new CExoString(value));
+      set => netLayer.SetPlayerPassword(value.ToExoString());
     }
 
     /// <summary>
@@ -125,7 +125,7 @@ namespace Anvil.API
     /// <param name="cdKey">The public CD key to ban.</param>
     public void AddBannedCDKey(string cdKey)
     {
-      server.AddCDKeyToBannedList(new CExoString(cdKey));
+      server.AddCDKeyToBannedList(cdKey.ToExoString());
     }
 
     /// <summary>
@@ -134,7 +134,7 @@ namespace Anvil.API
     /// <param name="ip">The IP address to ban.</param>
     public void AddBannedIP(string ip)
     {
-      server.AddIPToBannedList(new CExoString(ip));
+      server.AddIPToBannedList(ip.ToExoString());
     }
 
     /// <summary>
@@ -147,7 +147,7 @@ namespace Anvil.API
     /// <param name="playerName">The player name to ban.</param>
     public void AddBannedPlayerName(string playerName)
     {
-      server.AddPlayerNameToBannedList(new CExoString(playerName));
+      server.AddPlayerNameToBannedList(playerName.ToExoString());
     }
 
     /// <summary>
@@ -183,7 +183,7 @@ namespace Anvil.API
     /// <returns>The path defined for the specified alias, otherwise null if the alias could not be found.</returns>
     public string GetAliasPath(string alias)
     {
-      return exoBase.m_pcExoAliasList.GetAliasPath(new CExoString(alias), 0).ToString()!;
+      return exoBase.m_pcExoAliasList.GetAliasPath(alias.ToExoString(), 0).ToString()!;
     }
 
     /// <summary>
@@ -192,7 +192,7 @@ namespace Anvil.API
     /// <param name="cdKey">The public CD key to unban.</param>
     public void RemoveBannedCDKey(string cdKey)
     {
-      server.RemoveCDKeyFromBannedList(new CExoString(cdKey));
+      server.RemoveCDKeyFromBannedList(cdKey.ToExoString());
     }
 
     /// <summary>
@@ -201,7 +201,7 @@ namespace Anvil.API
     /// <param name="ip">The IP Address to unban.</param>
     public void RemoveBannedIP(string ip)
     {
-      server.RemoveIPFromBannedList(new CExoString(ip));
+      server.RemoveIPFromBannedList(ip.ToExoString());
     }
 
     /// <summary>
@@ -210,7 +210,7 @@ namespace Anvil.API
     /// <param name="playerName">The player name to unban.</param>
     public void RemoveBannedPlayer(string playerName)
     {
-      server.RemovePlayerNameFromBannedList(new CExoString(playerName));
+      server.RemovePlayerNameFromBannedList(playerName.ToExoString());
     }
 
     /// <summary>

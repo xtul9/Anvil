@@ -1,0 +1,4 @@
+M:NWN.Native.API.CExoString.#ctor(System.String);Leaks a native copy of the text. Use text.ToExoString()
+M:NWN.Native.API.CResRef.#ctor(System.String);Leaks a native copy of the text. Use text.ToResRef()
+M:NWNX.NET.Native.StringUtils.GetNullTerminatedString(System.String);Allocates native memory the caller must free. Use NativeText
+M:NWNX.NET.Native.StringUtils.GetFixedLengthString(System.String,System.Nullable{System.Int32});Allocates native memory the caller must free. Use NativeText

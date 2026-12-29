@@ -10,12 +10,16 @@ namespace Anvil.API
   public sealed unsafe class GffResourceFieldValue : GffResourceField
   {
     private readonly byte* fieldId;
+
+    // Holds the pinned array fieldId points into, when the name came from managed text and not from the GFF itself.
+    private readonly byte[]? fieldIdOwner;
     private readonly CResStruct parentStruct;
 
-    internal GffResourceFieldValue(CResGFF resGff, CResStruct parentStruct, byte* fieldId) : base(resGff)
+    internal GffResourceFieldValue(CResGFF resGff, CResStruct parentStruct, byte* fieldId, byte[]? fieldIdOwner = null) : base(resGff)
     {
       this.parentStruct = parentStruct;
       this.fieldId = fieldId;
+      this.fieldIdOwner = fieldIdOwner;
     }
 
     public override GffResourceFieldType FieldType => (GffResourceFieldType)ResGff.GetFieldType(parentStruct, fieldId);

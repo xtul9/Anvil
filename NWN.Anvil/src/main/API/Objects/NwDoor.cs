@@ -43,7 +43,7 @@ namespace Anvil.API
     public string? DialogResRef
     {
       get => Door.GetDialogResref().ToString();
-      set => Door.m_cDialog = new CResRef(value);
+      set => Door.m_cDialog = value.ToResRef();
     }
 
     public override bool KeyAutoRemoved
