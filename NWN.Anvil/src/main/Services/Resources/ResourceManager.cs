@@ -89,14 +89,10 @@ namespace Anvil.Services
     {
       // The engine allocates this list for its caller, so it is ours to free.
       using CExoStringList? resourceList = CExoStringList.FromPointer(ResMan.GetResOfType((ushort)type, moduleOnly.ToInt()).Pointer, true);
-
-      string[] names = new string[resourceList!.m_nCount];
-      for (int i = 0; i < names.Length; i++)
+      for (int i = 0; i < resourceList!.m_nCount; i++)
       {
-        names[i] = resourceList._OpIndex(i).ToString()!;
+        yield return resourceList._OpIndex(i).ToString()!;
       }
-
-      return names;
     }
 
     /// <summary>
