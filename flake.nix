@@ -81,7 +81,7 @@
         '';
       };
 
-      anvil = pkgs.buildDotnetModule {
+      anvil = pkgs.buildDotnetModule rec {
         pname = "NWN.Anvil";
         version = "8193.37.4-sow.6";
         src = self;
@@ -94,6 +94,9 @@
         dotnetFlags = [
           "-p:EnableSourceLink=false"
           "-p:SourceRevisionId=${self.shortRev or "nix"}"
+          # nixpkgs passes "-sow.6" as a fourth version number. The released package has .0, and
+          # PluginManager warns about every plugin whose Anvil reference is not the server's version.
+          "-p:AssemblyVersion=${pkgs.lib.head (pkgs.lib.splitString "-" version)}.0"
         ];
 
         installPhase = ''
