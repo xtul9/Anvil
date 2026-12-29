@@ -18,6 +18,8 @@ https://github.com/nwn-dotnet/Anvil/compare/v8193.37.3...HEAD
 - `TwoDimArray.GetFloat` read only the first character of a cell written with an `f` suffix, so `2.5f` came back as 2.
 - Fixed a native memory leak in object deserialization (`NwItem.Deserialize`, `NwCreature.Deserialize` and the other `Deserialize` methods): the GFF reader, its struct and the data buffer were never released after a successful load.
 - Fixed a native memory leak in every string passed to the engine as a `CExoString`, `CResRef` or GFF field name (`ToExoString`, `ToResRef`, `ToExoLocString`, `NwArea.SerializeARE`, `GffResource` lookups by name, `ResourceManager` and the server settings): the encoded copy of the text was never freed. The build now refuses the calls that make such a copy (`BannedSymbols.txt`).
+- Fixed `ResourceManager.FindResourcesOfType` leaking the list of names the engine allocates for it.
+- An effect stopped through `OnEffectApply.PreventApply`, `OnPolymorphApply.PreventPolymorph` or `OnDisarmWeapon.PreventDisarm` is freed. It was stored on the object without ever having applied, and stayed there until something removed it by hand.
 - Fixed `NwCreature.ForceLevelUp` leaking the level stats when `addStatsToList` is false.
 - The Nix build of Anvil has the same assembly version as the released package, so the server no longer warns that every plugin references another NWN.Anvil version.
 - Isolated plugins can load at startup and reload alone (#880, #881, by jakkn): they load after the anvil container is built, `[ScriptHandler]` methods in them are dispatched, and event subscriptions and script handlers they leave behind are removed on unload. `EventService` and `ScriptHandleFactory` take a new `IServiceManager` constructor parameter.

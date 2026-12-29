@@ -59,7 +59,7 @@ namespace Anvil.API.Events
           PolymorphType = polymorphType,
         });
 
-        int retVal = !eventData.PreventPolymorph ? Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame) : 0;
+        int retVal = !eventData.PreventPolymorph ? Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame) : EffectApplyResult.Delete;
         ProcessEvent(EventCallbackType.After, eventData);
 
         return retVal;

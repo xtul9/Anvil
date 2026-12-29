@@ -63,7 +63,7 @@ namespace Anvil.API.Events
           Effect = gameEffect.ToEffect(false)!,
         });
 
-        return eventData.PreventApply ? false.ToInt() : Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame);
+        return eventData.PreventApply ? EffectApplyResult.Delete : Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame);
       }
     }
   }

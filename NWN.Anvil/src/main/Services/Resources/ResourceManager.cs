@@ -87,11 +87,16 @@ namespace Anvil.Services
     /// <returns>Any matching ResRef names, otherwise an empty enumeration.</returns>
     public IEnumerable<string> FindResourcesOfType(ResRefType type, bool moduleOnly = true)
     {
-      CExoStringList resourceList = ResMan.GetResOfType((ushort)type, moduleOnly.ToInt());
-      for (int i = 0; i < resourceList.m_nCount; i++)
+      // The engine allocates this list for its caller, so it is ours to free.
+      using CExoStringList? resourceList = CExoStringList.FromPointer(ResMan.GetResOfType((ushort)type, moduleOnly.ToInt()).Pointer, true);
+
+      string[] names = new string[resourceList!.m_nCount];
+      for (int i = 0; i < names.Length; i++)
       {
-        yield return resourceList._OpIndex(i).ToString()!;
+        names[i] = resourceList._OpIndex(i).ToString()!;
       }
+
+      return names;
     }
 
     /// <summary>
