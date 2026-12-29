@@ -66,7 +66,7 @@ namespace Anvil.API.Events
         eventData.Result = new Lazy<bool>(() => !eventData.PreventDisarm && Hook.CallOriginal(pEffectHandler, pObject, pEffect, bLoadingGame).ToBool());
         ProcessEvent(EventCallbackType.Before, eventData);
 
-        int retVal = eventData.Result.Value.ToInt();
+        int retVal = eventData.Result.Value || eventData.PreventDisarm ? EffectApplyResult.Delete : 0;
         ProcessEvent(EventCallbackType.After, eventData);
 
         return retVal;

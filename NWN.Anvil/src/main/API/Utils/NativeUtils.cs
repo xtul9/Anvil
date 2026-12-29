@@ -34,7 +34,12 @@ namespace Anvil.API
         return false;
       }
 
-      CResGFF resGff = new CResGFF((ushort)resRefType, $"{resRefType} ".GetNullTerminatedString(), resRef.ToResRef());
+      CResGFF resGff;
+      fixed (byte* fileType = NativeText.Encode($"{resRefType} "))
+      {
+        resGff = new CResGFF((ushort)resRefType, fileType, resRef.ToResRef());
+      }
+
       if (!resGff.m_bLoaded.ToBool())
       {
         Log.Warn($"Unable to load ResRef: {resRef}");
@@ -157,7 +162,7 @@ namespace Anvil.API
     public static CExoLocString ToExoLocString(this string? str, int nId = 0, byte gender = 0)
     {
       CExoLocString locString = new CExoLocString();
-      locString.AddString(nId, str != null ? new CExoString(str) : new CExoString(), gender);
+      locString.AddString(nId, str.ToExoString(), gender);
       return locString;
     }
 
@@ -170,7 +175,15 @@ namespace Anvil.API
 
     public static CExoString ToExoString(this string? str)
     {
-      return str != null ? new CExoString(str) : new CExoString();
+      if (str == null)
+      {
+        return new CExoString();
+      }
+
+      fixed (byte* text = NativeText.Encode(str))
+      {
+        return new CExoString(text);
+      }
     }
 
     public static Vector3 ToManagedVector(this Vector vector)
@@ -190,7 +203,15 @@ namespace Anvil.API
 
     public static CResRef ToResRef(this string? str)
     {
-      return str != null ? new CResRef(str) : new CResRef();
+      if (str == null)
+      {
+        return new CResRef();
+      }
+
+      fixed (byte* text = NativeText.Encode(str))
+      {
+        return new CResRef(text);
+      }
     }
 
     public static Vector3 ToVectorOrientation(this float facing)

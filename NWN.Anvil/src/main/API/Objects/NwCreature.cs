@@ -348,7 +348,7 @@ namespace Anvil.API
     public string? DialogResRef
     {
       get => Creature.GetDialogResref().ToString();
-      set => Creature.m_pStats.m_cDialog = new CResRef(value);
+      set => Creature.m_pStats.m_cDialog = value.ToResRef();
     }
 
     /// <summary>
@@ -1083,7 +1083,16 @@ namespace Anvil.API
       };
 
       Creature.m_pStats.LevelUp(stats, domain1?.Id ?? 255, domain2?.Id ?? 255, unchecked((byte)school), addStatsToList.ToInt());
-      GC.SuppressFinalize(stats);
+
+      // The creature's level list owns the stats only when they were added to it.
+      if (addStatsToList)
+      {
+        GC.SuppressFinalize(stats);
+      }
+      else
+      {
+        stats.Dispose();
+      }
     }
 
     /// <summary>
@@ -2796,7 +2805,7 @@ namespace Anvil.API
     /// <param name="resRef">The blueprint resource reference of the creature.</param>
     public void SummonAnimalCompanion(string resRef)
     {
-      Creature.SummonAssociate(new CResRef(resRef), Creature.m_pStats.m_sAnimalCompanionName, (ushort)AssociateType.AnimalCompanion);
+      Creature.SummonAssociate(resRef.ToResRef(), Creature.m_pStats.m_sAnimalCompanionName, (ushort)AssociateType.AnimalCompanion);
       Creature.m_bSummonedAnimalCompanion = 1;
     }
 
@@ -2825,7 +2834,7 @@ namespace Anvil.API
     /// <param name="resRef">The blueprint resource reference of the creature.</param>
     public void SummonFamiliar(string resRef)
     {
-      Creature.SummonAssociate(new CResRef(resRef), Creature.m_pStats.m_sFamiliarName, (ushort)AssociateType.Familiar);
+      Creature.SummonAssociate(resRef.ToResRef(), Creature.m_pStats.m_sFamiliarName, (ushort)AssociateType.Familiar);
       Creature.m_bSummonedFamiliar = 1;
     }
 

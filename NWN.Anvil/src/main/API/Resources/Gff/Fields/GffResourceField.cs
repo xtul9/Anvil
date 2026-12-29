@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using Anvil.Native;
 using NWN.Native.API;
-using NWNX.NET.Native;
 
 namespace Anvil.API
 {
@@ -186,9 +186,12 @@ namespace Anvil.API
 
     internal static GffResourceField? Create(CResGFF resGff, CResStruct resStruct, string fieldId)
     {
-      byte* fieldIdPtr = fieldId.GetNullTerminatedString();
-      uint index = resGff.GetFieldByLabel(resStruct, fieldIdPtr);
-      return Create(resGff, resStruct, index, fieldIdPtr);
+      byte[] fieldIdBytes = NativeText.EncodePinned(fieldId);
+      fixed (byte* fieldIdPtr = fieldIdBytes)
+      {
+        uint index = resGff.GetFieldByLabel(resStruct, fieldIdPtr);
+        return Create(resGff, resStruct, index, fieldIdPtr, fieldIdBytes);
+      }
     }
 
     internal static GffResourceField? Create(CResGFF resGff, CResStruct resStruct, uint fieldIndex)
@@ -202,7 +205,7 @@ namespace Anvil.API
       return Create(resGff, resStruct, fieldIndex, fieldId);
     }
 
-    internal static GffResourceField? Create(CResGFF resGff, CResStruct resStruct, uint fieldIndex, byte* fieldId)
+    internal static GffResourceField? Create(CResGFF resGff, CResStruct resStruct, uint fieldIndex, byte* fieldId, byte[]? fieldIdOwner = null)
     {
       GffResourceFieldType fieldType = (GffResourceFieldType)resGff.GetFieldType(resStruct, fieldId, fieldIndex);
       if (!Enum.IsDefined(fieldType)) // User specified struct type.
@@ -229,7 +232,7 @@ namespace Anvil.API
 
           break;
         default:
-          return new GffResourceFieldValue(resGff, resStruct, fieldId);
+          return new GffResourceFieldValue(resGff, resStruct, fieldId, fieldIdOwner);
       }
 
       return null;

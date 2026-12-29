@@ -23,7 +23,8 @@ namespace Anvil.API.Events
     public NwObject Object { get; private init; } = null!;
 
     /// <summary>
-    /// Set to true to prevent this effect from being applied.
+    /// Set to true to prevent this effect from being applied.<br/>
+    /// The engine frees a prevented effect as soon as the event returns. Clone <see cref="Effect"/> in the handler to use it later.
     /// </summary>
     public bool PreventApply { get; set; }
 
@@ -63,7 +64,7 @@ namespace Anvil.API.Events
           Effect = gameEffect.ToEffect(false)!,
         });
 
-        return eventData.PreventApply ? false.ToInt() : Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame);
+        return eventData.PreventApply ? EffectApplyResult.Delete : Hook.CallOriginal(pEffectListHandler, pObject, pEffect, bLoadingGame);
       }
     }
   }

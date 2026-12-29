@@ -1,5 +1,5 @@
+using System;
 using NWN.Native.API;
-using NWNX.NET.Native;
 
 namespace Anvil.API
 {
@@ -49,13 +49,18 @@ namespace Anvil.API
 
     public string? ToolTip { get; set; }
 
-    internal unsafe void ApplyToNativeStructure(CNWSQuickbarButton button)
+    internal void ApplyToNativeStructure(CNWSQuickbarButton button)
     {
+      if (ResRef?.Length > 16)
+      {
+        throw new ArgumentOutOfRangeException(nameof(ResRef), "ResRef must not be longer than 16 characters.");
+      }
+
       button.m_oidItem = Item;
       button.m_oidSecondaryItem = SecondaryItem;
       button.m_nObjectType = (byte)ObjectType;
       button.m_nMultiClass = button.m_nMultiClass;
-      button.m_cResRef = ResRef != null ? new CResRef(ResRef.GetFixedLengthString(16)) : new CResRef();
+      button.m_cResRef = ResRef.ToResRef();
       button.m_sCommandLabel = CommandLabel.ToExoString();
       button.m_sCommandLine = CommandLine.ToExoString();
       button.m_sToolTip = ToolTip.ToExoString();

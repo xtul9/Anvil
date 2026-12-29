@@ -5,7 +5,6 @@ using Anvil.API;
 using Anvil.Native;
 using NLog;
 using NWN.Native.API;
-using NWNX.NET.Native;
 
 namespace Anvil.Services
 {
@@ -13,8 +12,8 @@ namespace Anvil.Services
   {
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
-    private static readonly byte* AnvilGffFieldNamePtr = "ANVIL_POS".GetNullTerminatedString();
-    private static readonly byte* NWNXGffFieldNamePtr = "NWNX_POS".GetNullTerminatedString();
+    private static readonly byte* AnvilGffFieldNamePtr = NativeText.Literal("ANVIL_POS"u8);
+    private static readonly byte* NWNXGffFieldNamePtr = NativeText.Literal("NWNX_POS"u8);
 
     private readonly FunctionHook<Functions.CNWSArea.Destructor> areaDestructorHook;
     private readonly FunctionHook<Functions.CNWSPlayer.DropTURD> dropTURDHook;
