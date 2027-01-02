@@ -83,7 +83,7 @@
 
       anvil = pkgs.buildDotnetModule rec {
         pname = "NWN.Anvil";
-        version = "8193.37.4-sow.7";
+        version = "8193.37.4-sow.8";
         src = self;
 
         projectFile = "NWN.Anvil/NWN.Anvil.csproj";

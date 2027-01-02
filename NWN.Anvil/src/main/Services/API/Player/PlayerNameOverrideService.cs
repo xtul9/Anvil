@@ -32,9 +32,10 @@ namespace Anvil.Services
 
     private readonly FunctionHook<Functions.CNWSMessage.WriteGameObjUpdate_UpdateObject> writeGameObjUpdateUpdateObjectHook;
 
-    public PlayerNameOverrideService(HookService hookService)
+    public PlayerNameOverrideService(HookService hookService, EventService eventService)
     {
       NwModule.Instance.OnClientLeave += OnClientLeave;
+      eventService.SubscribeAll<OnClientDisconnect, OnClientDisconnect.Factory>(OnClientDisconnect, EventCallbackType.After);
 
       writeGameObjUpdateUpdateObjectHook = hookService.RequestHook<Functions.CNWSMessage.WriteGameObjUpdate_UpdateObject>(OnWriteGameObjUpdateUpdateObject, HookOrder.Early);
       sendServerToPlayerExamineGuiCreatureDataHook = hookService.RequestHook<Functions.CNWSMessage.SendServerToPlayerExamineGui_CreatureData>(OnSendServerToPlayerExamineGuiCreatureData, HookOrder.Early);
@@ -197,7 +198,7 @@ namespace Anvil.Services
 
     private void ApplyNameOverride(NwPlayer? targetPlayer, PlayerNameOverride? nameOverride, OverrideNameType nameType)
     {
-      if (nameOverride == null || targetPlayer == null || !IsValidCreature(targetPlayer.ControlledCreature))
+      if (nameOverride == null || targetPlayer is not { IsValid: true } || !IsValidCreature(targetPlayer.ControlledCreature))
       {
         return;
       }
@@ -269,6 +270,24 @@ namespace Anvil.Services
         creature.m_nAssociateType != 8);
     }
 
+    /// <summary>
+    /// Forgets a player who has left. <see cref="OnClientLeave"/> is not raised for a player whose creature is already gone, and players
+    /// compare by native address, so what they leave here would pass to the next player at that address.
+    /// </summary>
+    private void OnClientDisconnect(OnClientDisconnect eventData)
+    {
+      NwPlayer player = eventData.Player;
+      globalNameOverrides.Remove(player);
+      perPlayerOverrides.Remove(player);
+      renameOriginalNames.Remove(player);
+      renameAddedToPlayerList.Remove(player);
+
+      foreach (Dictionary<NwPlayer, PlayerNameOverride> playerOverrides in perPlayerOverrides.Values)
+      {
+        playerOverrides.Remove(player);
+      }
+    }
+
     private void OnClientLeave(ModuleEvents.OnClientLeave eventData)
     {
       ClearPlayerNameOverride(eventData.Player, true);
@@ -325,11 +344,15 @@ namespace Anvil.Services
 
       Dictionary<NwPlayer, PlayerNameOverride> nameOverrides = GetOverridesForObserver(observer, true);
 
-      ApplyObserverOverrides(nameOverrides, PlayerListNameType);
-      int retVal = sendServerToPlayerDungeonMasterUpdatePartyListHook.CallOriginal(pMessage, nPlayerID);
-      RestoreObserverOverrides(nameOverrides, PlayerListNameType);
-
-      return retVal;
+      try
+      {
+        ApplyObserverOverrides(nameOverrides, PlayerListNameType);
+        return sendServerToPlayerDungeonMasterUpdatePartyListHook.CallOriginal(pMessage, nPlayerID);
+      }
+      finally
+      {
+        RestoreObserverOverrides(nameOverrides, PlayerListNameType);
+      }
     }
 
     private int OnSendServerToPlayerExamineGuiCreatureData(void* pMessage, void* pPlayer, uint oidCreatureID)
@@ -389,11 +412,15 @@ namespace Anvil.Services
 
       Dictionary<NwPlayer, PlayerNameOverride> nameOverrides = GetOverridesForObserver(observer, true);
 
-      ApplyObserverOverrides(nameOverrides, PlayerListNameType);
-      int retVal = sendServerToPlayerPlayerListAllHook.CallOriginal(pMessage, pPlayer);
-      RestoreObserverOverrides(nameOverrides, PlayerListNameType);
-
-      return retVal;
+      try
+      {
+        ApplyObserverOverrides(nameOverrides, PlayerListNameType);
+        return sendServerToPlayerPlayerListAllHook.CallOriginal(pMessage, pPlayer);
+      }
+      finally
+      {
+        RestoreObserverOverrides(nameOverrides, PlayerListNameType);
+      }
     }
 
     private int OnSendServerToPlayerPlayerListDelete(void* pMessage, uint nPlayerId, void* pNewPlayer)
@@ -453,7 +480,7 @@ namespace Anvil.Services
 
     private void RestoreNameOverride(NwPlayer? targetPlayer, PlayerNameOverride? nameOverride, OverrideNameType nameType)
     {
-      if (nameOverride == null || targetPlayer == null || !IsValidCreature(targetPlayer.ControlledCreature))
+      if (nameOverride == null || targetPlayer is not { IsValid: true } || !IsValidCreature(targetPlayer.ControlledCreature))
       {
         return;
       }
